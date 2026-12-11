@@ -1,0 +1,397 @@
+package app;
+
+import com.formdev.flatlaf.FlatLightLaf;
+import java.awt.Image;
+import javax.swing.*;
+import java.util.*;
+import java.awt.Color;
+import java.util.Timer;
+
+public class ContactForm extends javax.swing.JFrame {
+    
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(ContactForm.class.getName());
+    private boolean bOnlyReqFields = false;
+    private JLabel lblHint; //декларирам, че ще има етикет с име lblHint, но е null
+    private final DefaultComboBoxModel<String> countries;
+    private final List<Contact> contacts = new ArrayList<>();
+    private Color normalBg;
+    public ContactForm() {
+        initComponents();
+        setLocationRelativeTo(null);
+        cmbCountry.removeAllItems();
+        String[] arrCountries = {"България","Германия","Франция","Канада"};
+        //създаваме етикета като обект, вече не е null, но още не се вижда
+        lblHint = new JLabel("Задължителни: име, фамилия, град"); 
+        pnlButtons.add(lblHint);
+        //зад 8
+        countries = new DefaultComboBoxModel();
+        cmbCountry.setModel(countries);
+        //countries e съдържанието на cmbCountry, а cmbCountry само го визуализира
+        for(String c : arrCountries){
+            countries.addElement(c);
+        }
+        loadDefaultAvatar();
+        normalBg = txtFirstName.getBackground();
+        addSamples();
+    }
+    
+    private void clearFields(){
+        txtFirstName.setText("");
+        txtLastName.setText("");
+        txtCity.setText("");
+        txtEmail.setText("");
+        cmbCountry.setSelectedIndex(0);
+        lblStatus.setText("Готово");
+    }
+    
+    private ImageIcon scaled(Image image, int w, int h) {
+        return new ImageIcon(image.getScaledInstance(w, h, Image.SCALE_SMOOTH));
+    }
+    private void loadDefaultAvatar() {
+        java.net.URL url = getClass().getResource("/images/avatar.png");
+        if (url == null) {
+            lblStatus.setText("Липсва /images/avatar.png в target/classes");
+            return;
+        }
+        lblPhoto.setIcon(scaled(new ImageIcon(url).getImage(), 120, 120));
+    }
+    
+    private boolean reject(JTextField field, String message) {
+        field.setBackground(Color.RED);
+        field.requestFocus();
+        JOptionPane.showMessageDialog(this, message, "Непълни данни",
+            JOptionPane.WARNING_MESSAGE);
+        return false;
+    }
+    private boolean formIsValid() {
+        JTextField[] fields = {txtFirstName, txtLastName, txtCity, txtEmail};
+        for (JTextField f : fields) {
+            f.setBackground(normalBg); // първо назад към нормалното
+        }
+        if (txtFirstName.getText().isBlank())
+            return reject(txtFirstName, "Името е задължително.");
+        if (txtLastName.getText().isBlank())
+            return reject(txtLastName, "Фамилията е задължителна.");
+        if (txtCity.getText().isBlank())
+            return reject(txtCity, "Градът е задължителен.");
+        String email = txtEmail.getText().trim();
+        if (!email.isEmpty()) { // празен имейл е разрешен
+            int at = email.indexOf('@');
+            if (at < 1 || email.indexOf('.', at) < 0)
+                return reject(txtEmail, "Имейлът трябва да има @ и точка след него.");
+            }
+        return true;
+    }
+    
+    // --- примерните данни — за копиране (ContactForm) ----------------------
+    private void addSamples() {
+        contacts.add(new Contact("Мария", "Петрова", "София",
+            "България", "m.petrova@example.bg"));
+        contacts.add(new Contact("Георги", "Иванов", "София",
+            "България", ""));
+        contacts.add(new Contact("Елена", "Димитрова", "Пловдив",
+            "България", "e.dimitrova@example.bg"));
+        contacts.add(new Contact("Николай", "Тодоров", "Пловдив",
+            "България", ""));
+        contacts.add(new Contact("Анна", "Стоянова", "Варна",
+            "България", "a.stoyanova@example.bg"));
+        contacts.add(new Contact("Петър", "Колев", "Варна",
+            "България", "p.kolev@example.bg"));
+        contacts.add(new Contact("Ивана", "Николова", "Бургас",
+            "България", "i.nikolova@example.bg"));
+    }
+
+    @SuppressWarnings("unchecked")
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    private void initComponents() {
+
+        pnlContact = new javax.swing.JPanel();
+        pnlFields = new javax.swing.JPanel();
+        lblFirstName = new javax.swing.JLabel();
+        txtFirstName = new javax.swing.JTextField();
+        lblLastName = new javax.swing.JLabel();
+        txtLastName = new javax.swing.JTextField();
+        lblCity = new javax.swing.JLabel();
+        txtCity = new javax.swing.JTextField();
+        lblCountry = new javax.swing.JLabel();
+        cmbCountry = new javax.swing.JComboBox<>();
+        lblEmail = new javax.swing.JLabel();
+        txtEmail = new javax.swing.JTextField();
+        pnlButtons = new javax.swing.JPanel();
+        btnSample = new javax.swing.JButton();
+        btnClear = new javax.swing.JButton();
+        btnAdd = new javax.swing.JButton();
+        lblPhoto = new javax.swing.JLabel();
+        lblStatus = new javax.swing.JLabel();
+        jMenuBar1 = new javax.swing.JMenuBar();
+        mnuContacts = new javax.swing.JMenu();
+        miSplitName = new javax.swing.JMenuItem();
+        miCountries = new javax.swing.JMenuItem();
+        miRemoveCountry = new javax.swing.JMenuItem();
+        miAddCountry = new javax.swing.JMenuItem();
+        miList = new javax.swing.JMenuItem();
+        mnuView = new javax.swing.JMenu();
+        miToggleFields = new javax.swing.JMenuItem();
+
+        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setMinimumSize(new java.awt.Dimension(360, 360));
+        addWindowListener(new java.awt.event.WindowAdapter() {
+            public void windowClosing(java.awt.event.WindowEvent evt) {
+                formWindowClosing(evt);
+            }
+        });
+
+        pnlContact.setLayout(new java.awt.BorderLayout());
+
+        pnlFields.setLayout(new java.awt.GridLayout(5, 2, 6, 6));
+
+        lblFirstName.setText("Име");
+        pnlFields.add(lblFirstName);
+        pnlFields.add(txtFirstName);
+
+        lblLastName.setText("Фамилия");
+        pnlFields.add(lblLastName);
+        pnlFields.add(txtLastName);
+
+        lblCity.setText("Град");
+        pnlFields.add(lblCity);
+        pnlFields.add(txtCity);
+
+        lblCountry.setText("Държава");
+        pnlFields.add(lblCountry);
+
+        cmbCountry.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        cmbCountry.addActionListener(this::cmbCountryActionPerformed);
+        pnlFields.add(cmbCountry);
+
+        lblEmail.setText("Имейл");
+        pnlFields.add(lblEmail);
+        pnlFields.add(txtEmail);
+
+        pnlContact.add(pnlFields, java.awt.BorderLayout.NORTH);
+
+        pnlButtons.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.RIGHT));
+
+        btnSample.setText("Примерен контакт");
+        btnSample.addActionListener(this::btnSampleActionPerformed);
+        pnlButtons.add(btnSample);
+
+        btnClear.setText("Изчисти");
+        btnClear.addActionListener(this::btnClearActionPerformed);
+        pnlButtons.add(btnClear);
+
+        btnAdd.setText("Добави контакт");
+        btnAdd.addActionListener(this::btnAddActionPerformed);
+        pnlButtons.add(btnAdd);
+
+        pnlContact.add(pnlButtons, java.awt.BorderLayout.SOUTH);
+        pnlContact.add(lblPhoto, java.awt.BorderLayout.LINE_END);
+
+        getContentPane().add(pnlContact, java.awt.BorderLayout.CENTER);
+
+        lblStatus.setText("Готово");
+        getContentPane().add(lblStatus, java.awt.BorderLayout.SOUTH);
+
+        mnuContacts.setText("Контакти");
+
+        miSplitName.setText("Раздели пълно име");
+        miSplitName.addActionListener(this::miSplitNameActionPerformed);
+        mnuContacts.add(miSplitName);
+
+        miCountries.setText("Държави...");
+        miCountries.addActionListener(this::miCountriesActionPerformed);
+        mnuContacts.add(miCountries);
+
+        miRemoveCountry.setText("Премахни държавата");
+        miRemoveCountry.addActionListener(this::miRemoveCountryActionPerformed);
+        mnuContacts.add(miRemoveCountry);
+
+        miAddCountry.setText("Добави държава...");
+        miAddCountry.addActionListener(this::miAddCountryActionPerformed);
+        mnuContacts.add(miAddCountry);
+
+        miList.setText("Списък с контакти...");
+        miList.addActionListener(this::miListActionPerformed);
+        mnuContacts.add(miList);
+
+        jMenuBar1.add(mnuContacts);
+
+        mnuView.setText("Изглед");
+
+        miToggleFields.setText("Само задължителни полета");
+        miToggleFields.addActionListener(this::miToggleFieldsActionPerformed);
+        mnuView.add(miToggleFields);
+
+        jMenuBar1.add(mnuView);
+
+        setJMenuBar(jMenuBar1);
+
+        pack();
+    }// </editor-fold>//GEN-END:initComponents
+
+    private void btnSampleActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSampleActionPerformed
+        txtFirstName.setText("Georgi");
+        txtLastName.setText("Penchev");
+        txtCity.setText("Varna");
+        cmbCountry.setSelectedItem("България");
+        txtEmail.setText("georgi.penchev@ue-varna.bg");
+        lblStatus.setText("Заредени примерни данни");
+    }//GEN-LAST:event_btnSampleActionPerformed
+
+    private void miSplitNameActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_miSplitNameActionPerformed
+        String names = txtFirstName.getText();
+        try {
+            String[] names2 = names.split(" "); //Ivan Ivanov
+            //[0]->Ivan ; [1]->Ivanov
+            txtFirstName.setText(names2[0]); //Ivan
+            txtLastName.setText(names2[1]); //Ivanov
+        } catch (Exception e) {
+            lblStatus.setText("Грешка:Въведете две имена в първото поле");
+        }
+    }//GEN-LAST:event_miSplitNameActionPerformed
+
+    private void miToggleFieldsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_miToggleFieldsActionPerformed
+        if(bOnlyReqFields == false){
+            cmbCountry.setVisible(false);
+            txtEmail.setVisible(false);
+            lblCountry.setVisible(false);
+            lblEmail.setVisible(false);
+            miToggleFields.setText("Покажи незадъжителните полета");
+            bOnlyReqFields = true;
+        }
+        else{
+            cmbCountry.setVisible(true);
+            txtEmail.setVisible(true);
+            lblCountry.setVisible(true);
+            lblEmail.setVisible(true);
+            miToggleFields.setText("Покажи само задъжителните полета");
+            bOnlyReqFields = false;
+        }
+    }//GEN-LAST:event_miToggleFieldsActionPerformed
+
+    private void cmbCountryActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbCountryActionPerformed
+        Object sel = cmbCountry.getSelectedItem();
+        if(sel == null)
+            lblStatus.setText("Няма избрана държава");
+        else{
+            lblStatus.setText(sel.toString());
+        }
+    }//GEN-LAST:event_cmbCountryActionPerformed
+
+    private void btnClearActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnClearActionPerformed
+        clearFields();
+    }//GEN-LAST:event_btnClearActionPerformed
+
+    private void miCountriesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_miCountriesActionPerformed
+        String all = "";
+        for (int i = 0; i < countries.getSize(); i++) {
+            if(i != 0)
+                all += ", ";
+            all += countries.getElementAt(i);
+        }
+        lblStatus.setText("Държави (" + countries.getSize() + "): " + all);
+    }//GEN-LAST:event_miCountriesActionPerformed
+
+    private void miRemoveCountryActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_miRemoveCountryActionPerformed
+        if(countries.getSize() > 0)
+            countries.removeElement(countries.getSelectedItem());
+        else
+            lblStatus.setText("Няма елементи за изтриване");
+    }//GEN-LAST:event_miRemoveCountryActionPerformed
+
+    private void miAddCountryActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_miAddCountryActionPerformed
+        String country = JOptionPane.showInputDialog(this, "Въведете държава");
+        if(country == null){
+            System.out.println("null");
+        }
+        else if(country.trim().equals("")){
+            JOptionPane.showMessageDialog(this, 
+                    "Въведете държава", 
+                    "Грешка",
+                    JOptionPane.WARNING_MESSAGE);
+        }
+        else{
+            //може да се сложи проверка дали съществува
+            cmbCountry.addItem(country.trim());
+            cmbCountry.setSelectedItem(country.trim());
+            JOptionPane.showMessageDialog(this, 
+                    country.trim() + " е добавена успешно.", 
+                    "Успех",
+                    JOptionPane.INFORMATION_MESSAGE);
+        }
+    }//GEN-LAST:event_miAddCountryActionPerformed
+
+    private boolean confirmExit(){
+        boolean res = true;
+        int answer = JOptionPane.showConfirmDialog(this, 
+                "Наистина ли искате да излезете?",
+                "Изход?", 
+                JOptionPane.YES_NO_OPTION, 
+                JOptionPane.QUESTION_MESSAGE);
+        res = answer == JOptionPane.YES_OPTION;
+        return res;
+    }
+    
+    private void formWindowClosing(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowClosing
+        if(confirmExit() == true){
+            setDefaultCloseOperation(EXIT_ON_CLOSE);
+        }
+        else{
+            setDefaultCloseOperation(DO_NOTHING_ON_CLOSE);
+        }
+    }//GEN-LAST:event_formWindowClosing
+
+    private void btnAddActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddActionPerformed
+        if (!formIsValid()) return;
+        Contact c = new Contact(
+            txtFirstName.getText().trim(), txtLastName.getText().trim(),
+            txtCity.getText().trim(), cmbCountry.getSelectedItem().toString(),
+            txtEmail.getText().trim());
+        contacts.add(c);
+        clearFields();
+        JOptionPane.showMessageDialog(this, "Добавен: " + c + ". Общо: " + contacts.size() +
+        ".");
+    }//GEN-LAST:event_btnAddActionPerformed
+
+    private void miListActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_miListActionPerformed
+        new ContactListForm(contacts).setVisible(true);
+    }//GEN-LAST:event_miListActionPerformed
+
+    /**
+     * @param args the command line arguments
+     */
+    public static void main(String args[]) {
+        FlatLightLaf.setup();
+        java.awt.EventQueue.invokeLater(() -> new ContactForm().setVisible(true));
+    }
+
+    // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnAdd;
+    private javax.swing.JButton btnClear;
+    private javax.swing.JButton btnSample;
+    private javax.swing.JComboBox<String> cmbCountry;
+    private javax.swing.JMenuBar jMenuBar1;
+    private javax.swing.JLabel lblCity;
+    private javax.swing.JLabel lblCountry;
+    private javax.swing.JLabel lblEmail;
+    private javax.swing.JLabel lblFirstName;
+    private javax.swing.JLabel lblLastName;
+    private javax.swing.JLabel lblPhoto;
+    private javax.swing.JLabel lblStatus;
+    private javax.swing.JMenuItem miAddCountry;
+    private javax.swing.JMenuItem miCountries;
+    private javax.swing.JMenuItem miList;
+    private javax.swing.JMenuItem miRemoveCountry;
+    private javax.swing.JMenuItem miSplitName;
+    private javax.swing.JMenuItem miToggleFields;
+    private javax.swing.JMenu mnuContacts;
+    private javax.swing.JMenu mnuView;
+    private javax.swing.JPanel pnlButtons;
+    private javax.swing.JPanel pnlContact;
+    private javax.swing.JPanel pnlFields;
+    private javax.swing.JTextField txtCity;
+    private javax.swing.JTextField txtEmail;
+    private javax.swing.JTextField txtFirstName;
+    private javax.swing.JTextField txtLastName;
+    // End of variables declaration//GEN-END:variables
+}
