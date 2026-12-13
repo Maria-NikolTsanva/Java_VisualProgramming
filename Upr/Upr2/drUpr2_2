@@ -1,0 +1,14 @@
+   txtFirstName.setText("Иван");
+        txtLastName.setText("Иванов");
+        txtCity.setText("София");
+        txtEmail.setText("ivan@example.com");
+
+        cmbCountry.setSelectedItem("България");
+
+       setText() се наследява от AbstractButton.
+        btnSample.setText(
+                txtLastName.getText().toUpperCase());
+    }
+
+
+    
