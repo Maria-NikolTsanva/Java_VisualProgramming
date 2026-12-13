@@ -1,0 +1,19 @@
+    private void clearFields() {
+
+        for (Component c : pnlFields.getComponents()) {
+
+            if (c instanceof JTextField t) {
+
+                t.setText("");
+            }
+        }
+
+        if (cmbCountry.getItemCount() > 0) {
+
+            cmbCountry.setSelectedIndex(0);
+        }
+
+        lblStatus.setText("Готово.");
+    }
+
+   
