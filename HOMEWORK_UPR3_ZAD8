@@ -1,0 +1,51 @@
+private void btnLoginActionPerformed(java.awt.event.ActionEvent evt) {
+
+    if (attempts >= 3) {
+        return;
+    }
+
+    txtUser.setBackground(normalBg);
+    txtUser.setForeground(Color.BLACK);
+
+    pwdPass.setBackground(normalBg);
+    pwdPass.setForeground(Color.BLACK);
+
+    char[] correct = {'1', '2', '3', '4', '5', '6'};
+    char[] entered = pwdPass.getPassword();
+
+    if (txtUser.getText().equals("admin")
+            && Arrays.equals(correct, entered)) {
+
+        new ContactForm().setVisible(true);
+        dispose();
+
+    } else {
+
+        attempts++;
+
+        txtUser.setBackground(Color.RED);
+        txtUser.setForeground(Color.WHITE);
+
+        pwdPass.setBackground(Color.RED);
+        pwdPass.setForeground(Color.WHITE);
+
+        if (attempts == 3) {
+
+            JOptionPane.showMessageDialog(this,
+                    "Достъпът е блокиран.",
+                    "Грешка",
+                    JOptionPane.ERROR_MESSAGE);
+
+            btnLogin.setEnabled(false);
+
+        } else {
+
+            JOptionPane.showMessageDialog(this,
+                    "Грешно име или парола.",
+                    "Грешка",
+                    JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    Arrays.fill(entered, '\0');
+}
