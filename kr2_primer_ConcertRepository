@@ -1,0 +1,85 @@
+package app;
+
+import java.sql.Connection;  // създаваме кл, чрез кй работим с врзк към база данни
+
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+
+import java.util.List;
+import java.util.ArrayList;
+
+/**
+ *
+ */
+public class ConcertRepository {
+
+    private Connection conn; // декл члн промлва , в която щ сухраняваме връзката 
+
+    public ConcertRepository(Connect db) { // създаваме конструктор кй приема обект от кл Connect
+        this.conn = db.getConnection(); // вече същ вр към база данни я запзваме в прмлвата conn 
+    }
+
+    // m1
+    public int count() throws SQLException {
+        String sql = "SELECT COUNT(*) FROM Concerts";
+
+        try (PreparedStatement ps = conn.prepareStatement(sql); ResultSet rs = ps.executeQuery()) {
+
+            rs.next();
+            return rs.getInt(1);
+        }
+    }
+    //m2 
+
+    public List<Concert> loadAll() throws SQLException {
+        List<Concert> data = new ArrayList<>();
+        String sql = "SELECT*FROM Concerts ORDER BY Price,Artist";
+
+        try (PreparedStatement ps = conn.prepareStatement(sql); ResultSet rs = ps.executeQuery()) {
+            while (rs.next()) {
+                Concert c = new Concert(
+                        rs.getInt("ConcertID"),
+                        rs.getString("Artist"),
+                        rs.getString("City"), rs.getInt("Capacity"), rs.getDouble("Price")
+                );
+                data.add(c);
+            }
+        }
+        return data;
+    }
+
+    // mt 3 zad 4 
+    public List<String> loadCities() throws SQLException {
+        List<String> data = new ArrayList<>();
+        String sql = "SELECT DISTINCT City from Concerts ORDER by city";
+
+        try (PreparedStatement ps = conn.prepareStatement(sql); ResultSet rs = ps.executeQuery()) {
+            while (rs.next()) {
+                data.add(rs.getString("City")); // obavqme w spisuka
+            }
+        }
+        return data;
+    }
+
+    //m2 zad4
+    public List<Concert> loadByCity(String city) throws SQLException {
+        List<Concert> data = new ArrayList<>();
+        String sql = "SELECT * FROM Concerts WHERE City = ? ORDER BY Price, Artist";
+        try (PreparedStatement ps = conn.prepareStatement(sql)) { ps.setString(1, city);
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    Concert c = new Concert(
+                            rs.getInt("ConcertId"),
+                            rs.getString("Artist"),
+                            rs.getString("City"),
+                            rs.getInt("Capacity"),
+                            rs.getDouble("Price")
+                    );
+
+                    data.add(c);
+                }
+            }
+        }
+        return data;
+    }
