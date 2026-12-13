@@ -1,0 +1,14 @@
+private void btnClearActionPerformed(java.awt.event.ActionEvent evt) {
+
+    int answer = JOptionPane.showConfirmDialog(this,
+            "Да изчистя ли всички полета?",
+            "Потвърждение",
+            JOptionPane.YES_NO_OPTION,
+            JOptionPane.QUESTION_MESSAGE);
+    if (answer == JOptionPane.YES_OPTION) {
+        clearFields();
+        lblStatus.setText("Полетата са изчистени.");
+    } else {
+        lblStatus.setText("Отказано.");
+    }
+}
