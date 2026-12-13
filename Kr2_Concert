@@ -1,0 +1,45 @@
+public class Concert {
+    
+    private int id; 
+    private String artist; 
+    private String city; 
+    private int capacity; 
+    private double price; 
+
+    public Concert(int id, String artist, String city, int capacity, double price) {
+        this.id = id;
+        this.artist = artist;
+        this.city = city;
+        this.capacity = capacity;
+        this.price = price;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public String getArtist() {
+        return artist;
+    }
+
+    public String getCity() {
+        return city;
+    }
+
+    public int getCapacity() {
+        return capacity;
+    }
+
+    public double getPrice() {
+        return price;
+    }
+    
+    // to string 
+    
+    public String toString() {
+        return artist; 
+    }
+    
+    
+    
+}
