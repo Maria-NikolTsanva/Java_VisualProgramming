@@ -1,0 +1,103 @@
+import com.formdev.flatlaf.FlatLightLaf;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.sql.SQLException;
+import java.util.List;
+import javax.swing.JOptionPane;
+//3.1
+import javax.swing.table.DefaultTableModel;
+import javax.swing.DefaultListModel;
+
+/**
+ * Начална форма за контролна работа № 2, вариант E (Концерти). Всички контроли
+ * са поставени и кръстени. Кодът ви влиза в конструктора (след initComponents)
+ * и в методите на събитията. Блокът между GEN-BEGIN и GEN-END се генерира от
+ * дизайнера и не се редактира.
+ */
+public class MainForm extends javax.swing.JFrame {
+//3
+
+    private ConcertRepository concertRepo;
+    private DefaultTableModel model = new DefaultTableModel(
+            new String[]{"Koд", "Изпълнител", "Град", "Места", "Цена на билет "},
+            0) {
+
+        @Override
+        public boolean isCellEditable(int row, int column
+        ) {
+            return false;
+        }
+    };
+    private DefaultListModel<Concert> listModel = new DefaultListModel<>();
+
+    public MainForm(Connect db) {
+        initComponents();
+        setLocationRelativeTo(null);
+        // вашият код — тук, след initComponents()
+
+        //3
+        concertRepo = new ConcertRepository(db); // създаваме обект от кл ЦР , юе поличаваме дснни от БЗ
+        tblItems.setModel(model); // свързваме модела и граф табл 
+        lstItems.setModel(listModel);
+        //
+
+        fillFilter();
+        //3.3 wikame go 
+        reload();
+    }
+    //mtod zad 3.2
+
+    private void show(List<Concert> data) {
+        model.setRowCount(0);
+            listModel.clear();
+        for (Concert c : data) {
+            model.addRow(new Object[]{
+                c.getId(), c.getArtist(), c.getCity(), c.getCapacity(), c.getPrice()
+            });
+            listModel.addElement(c);} }
+
+    //3.3 metod
+    private void reload() {
+        try {
+            // List<Concert> data = concertRepo.loadAll();
+            String city = (String) cmbFilter.getSelectedItem();
+
+            List<Concert> data;
+
+            if (city == null || city.equals("Всички")) {
+                data = concertRepo.loadAll();
+            } else {
+                data = concertRepo.loadByCity(city);
+            }
+            show(data);
+            //avrag 3zad
+            int n = data.size();
+            int m = concertRepo.count();
+            double sum = 0;
+            for (Concert c : data) {
+                sum += c.getPrice();
+            }
+            if (n == 0) {
+                lblStatus.setText("Показани: 0 от " + m);
+            } else {
+                double average = sum / n;
+                lblStatus.setText(String.format(
+                        "Показани: %d от %d; средна цена на билет: %.2f евро",
+                        n, m, average));
+            }
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(this, ex.getMessage(), "Грешка", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    private void fillFilter() {
+        try {
+            cmbFilter.removeAllItems(); // изчиствеа ел от падащия списък 
+            cmbFilter.addItem("Всички"); // доб 1ва възможнитст показване на вс кон-ти
+            for (String city : concertRepo.loadCities()) { // охождаме вс градове 
+                cmbFilter.addItem(city); // доб вс град в падащи ясписък 
+            }
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(this, ex.getMessage(), "Грешка", JOptionPane.ERROR_MESSAGE);
+        }
+    }
