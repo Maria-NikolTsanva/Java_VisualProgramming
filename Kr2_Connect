@@ -1,0 +1,38 @@
+public class Connect implements AutoCloseable {
+
+    /**
+     * Относителен път! Файлът chinook.db се търси в папката, от която е
+     * стартирано приложението (папката на проекта). Никога не пишете пълен
+     * път от вида D:/Desktop/chinook.db — на друга машина няма да работи.
+     */
+    private static final String DEFAULT_URL = "jdbc:sqlite:chinook.db";
+
+    private final Connection conn;
+
+    /** Отваря връзка към chinook.db в папката на проекта. */
+    public Connect() throws SQLException {
+        this(DEFAULT_URL);
+    }
+
+    /** Отваря връзка по подаден connection string. */
+    public Connect(String url) throws SQLException {
+        this.conn = DriverManager.getConnection(url);
+    }
+
+    /** @return отворената връзка; никога не е null */
+    public Connection getConnection() {
+        return conn;
+    }
+
+    /** Затваря връзката. Извиква се веднъж, при спиране на приложението. */
+    @Override
+    public void close() {
+        try {
+            if (conn != null && !conn.isClosed()) {
+                conn.close();
+            }
+        } catch (SQLException ex) {
+            System.err.println("Грешка при затваряне на връзката: " + ex.getMessage());
+        }
+    }
+}
