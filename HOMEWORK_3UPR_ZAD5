@@ -1,0 +1,50 @@
+private void miPhotoActionPerformed(java.awt.event.ActionEvent evt) {
+
+    Object[] options = {"Готова икона", "От файл…", "Отказ"};
+
+    int choice = JOptionPane.showOptionDialog(this,
+            "Откъде да вземем снимката?",
+            "Снимка на контакта",
+            JOptionPane.DEFAULT_OPTION,
+            JOptionPane.QUESTION_MESSAGE,
+            null, options, options[0]);
+
+    if (choice == 0) {
+
+        loadDefaultAvatar();
+
+    } else if (choice == 1) {
+
+        JFileChooser chooser = new JFileChooser();
+
+        chooser.setDialogTitle("Изберете снимка");
+
+        chooser.setFileFilter(
+                new FileNameExtensionFilter(
+                        "Изображения", "png", "jpg", "jpeg"));
+
+        if (chooser.showOpenDialog(this)
+                == JFileChooser.APPROVE_OPTION) {
+
+            File file = chooser.getSelectedFile();
+
+            ImageIcon icon = new ImageIcon(
+                    file.getAbsolutePath());
+
+            if (icon.getIconWidth() == -1) {
+
+                JOptionPane.showMessageDialog(this,
+                        "Невалидно изображение.",
+                        "Грешка",
+                        JOptionPane.ERROR_MESSAGE);
+
+                return;
+            }
+
+            lblPhoto.setIcon(
+                    scaled(icon.getImage(), 120, 120));
+
+            lblStatus.setText("Снимка: " + file.getName());
+        }
+    }
+}
