@@ -1,0 +1,19 @@
+    private void btnSwapActionPerformed() {
+        setNames(txtLastName.getText(),
+                 txtFirstName.getText());
+    }
+    private void setNames(String firstName, String lastName) {
+
+        txtFirstName.setText(firstName);
+        txtLastName.setText(lastName);
+    }
+    private void miCountriesActionPerformed() {
+        String all = "";
+        for (int i = 0; i < countries.getSize(); i++) {
+            all += countries.getElementAt(i);
+            if (i < countries.getSize() -1) {
+                all += ", ";
+            }
+        }
+        lblStatus.setText("Държави ("   + countries.getSize() + "): " + all);
+    }
