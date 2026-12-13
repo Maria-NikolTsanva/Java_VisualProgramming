@@ -1,0 +1,19 @@
+java.net.URL windowIcon = getClass().getResource("/images/lock.png");
+
+if (windowIcon != null) {
+    setIconImage(new ImageIcon(windowIcon).getImage());
+}
+private void formWindowClosing(java.awt.event.WindowEvent evt) {
+
+    if (confirmExit()) {
+        setDefaultCloseOperation(EXIT_ON_CLOSE);
+    } else {
+        setDefaultCloseOperation(DO_NOTHING_ON_CLOSE);
+    }
+}
+private void miExitActionPerformed(java.awt.event.ActionEvent evt) {
+
+    if (confirmExit()) {
+        dispose();
+    }
+}
