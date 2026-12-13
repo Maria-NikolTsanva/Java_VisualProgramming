@@ -1,0 +1,17 @@
+private void clearFields() {
+
+    for (java.awt.Component c : pnlFields.getComponents()) {
+
+        if (c instanceof javax.swing.JTextField t) {
+            t.setText("");
+        }
+    }
+
+    if (cmbCountry.getItemCount() > 0) {
+        cmbCountry.setSelectedIndex(0);
+    }
+
+    loadDefaultAvatar();
+
+    lblStatus.setText("Готово.");
+}
